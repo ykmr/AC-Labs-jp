@@ -4,16 +4,12 @@ Akamai Cloud Manager を使って、まず VPC（仮想プライベートクラ�
 
 
 2. **VPCの作成**
-
-1. **Cloud Manager にログイン**
-
+    1. **Cloud Manager にログイン**
 Akamai Cloudの [Cloud Manager ](https://login.linode.com/login)にログイン
-
 [https://login.linode.com/](https://login.linode.com/login)[login](https://login.linode.com/login)
-
 ![Enter image alt description](Images/8Ao_Image_1.jpeg)
-
-2. **VPCを設定**
+    
+    2.  **VPCを設定**
 
 サイドバーの「NETWORKING」→「VPC」を選択
 
@@ -23,10 +19,10 @@ Akamai Cloudの [Cloud Manager ](https://login.linode.com/login)にログイン
 
 ![Enter image alt description](Images/4QD_Image_3.png)
 
-3. **VPCの設定**
+    3. VPCの設定
 
-- **リージョン（Region）**：VPC を配置するデータセンター、**JP, Tokyo 3 (jp-tyo-3) **を選択（VPC は単一リージョンで動作します） 
-
+- **リージョン（Region）**：VPC を配置するデータセンター、**JP, Tokyo 3 (jp-tyo-3) **を選択（VPC は単一リージョンで動作します）
+  
 - **VPC ラベル（VPC Label）**：「**WP-VPC**」を入力。VPC の識別子として使う英数字およびハイフンを含む文字列を設定。用途がわかる名前にするとわかりやすいです 
 
 ![Enter image alt description](Images/58A_Image_4.png)
