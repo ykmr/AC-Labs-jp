@@ -278,7 +278,7 @@ define('WP_SITEURL','http://<サーバのIPアドレス>');
 
 IP=$(curl -s whatismyip.akamai.com); mysql -u root -p'wordpress' -D wordpress -e "UPDATE wp_options SET option_value='http://$IP' WHERE option_name IN ('siteurl','home');" 
 ```
-Wordpress Adminユーザの
+Wordpress Adminユーザのクレデンシャル情報を確認
 
 ```
 # bash
@@ -298,6 +298,7 @@ mysql -u root -p'wordpress' -D wordpress -e "UPDATE wp_users SET user_pass=MD5('
 Username or Email Address: admin
 
 Password: 上記で取得したパスワード情報
+
 
 # **リソースの削除**
 
