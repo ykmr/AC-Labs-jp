@@ -64,8 +64,9 @@ Select an Appで検索フォームで「WordPress」を検索、項目の「Word
 
 ![Enter image alt description](Images/4Fr_Image_9.jpeg)
 
+### **Wordpress**
 - **メールアドレス入力** → Let’s Encrypt 証明書用に入力 \
-** user@domain.tld **など適当なメールアドレスを入力
+**user@domain.tld** など適当なメールアドレスを入力
 
 - スタック選択  → 「**LAMP**」を選択
 
