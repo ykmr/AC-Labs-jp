@@ -2,7 +2,7 @@
 
 Akamai Cloud Manager を使って、まず VPC（仮想プライベートクラウド）を作成し、その後 Marketplace から WordPress を自動構成済みの Compute インスタンスとして展開します。
 
-# **VPCの作成**
+# **　ログイン　**
    
 ## **Cloud Manager にログイン**
 
@@ -11,41 +11,19 @@ Akamai Cloud Manager を使って、まず VPC（仮想プライベートクラ�
 [https://login.linode.com/](https://login.linode.com/login)[login](https://login.linode.com/login)
 
 ![Enter image alt description](Images/8Ao_Image_1.jpeg)
-## **VPC設定に移動**
-      
-   
-サイドバーの「NETWORKING」→「VPC」を選択
 
-![Enter image alt description](Images/TP4_Image_2.jpeg)
+PCの番号から下記のID、PWを入力
 
-「**Create VPC**」を選択し、入力フォームを開く
-
-![Enter image alt description](Images/4QD_Image_3.png)
-  
-## **VPCを設定**
-
-### VPC
-      
-- **リージョン（Region）**：VPC を配置するデータセンター、 JP, Tokyo 3 (jp-tyo-3) を選択（VPC は単一リージョンで動作します）
-
-- **VPC ラベル（VPC Label）**：「**WP-VPC**」を入力。VPC の識別子として使う英数字およびハイフンを含む文字列を設定。用途がわかる名前にするとわかりやすいです 
-
-![Enter image alt description](Images/58A_Image_4.png)
-
-### **Subnet**
-
-- **サブネットラベル**：「**WP-SUB**」を設定。サブネットの用途がわかる様に一意のラベル
-
-- **IP アドレス範囲**：プライベート IPV4 空間を設定（デフォルト：**10.0.0.0/24**）
-
-![Enter image alt description](Images/Q26_Image_5.png)
-
-## **VPC の作成実行**
-すべての入力後、「**Create VPC**」ボタンをクリック \
-作成後は VPC の詳細ページに遷移し、編集やサブネット管理ができます  。
-
-![Enter image alt description](Images/MYX_Image_6.png)
-
+表1 ID, PW
+| PC番号 | ID | PW |
+| ----- | :---- | :---- |
+| **①** | WP-User01 | WP01User0924\# |
+| **②** | WP-User02 | WP02User0924\# |
+| **③** | WP-User03 | WP03User0924\# |
+| **④** | WP-User04 | WP04User0924\# |
+| **⑤** | WP-User05 | WP05User0924\# |
+| **⑥** | WP-User06 | WP06User0924\# |
+| **⑦** | WP-User07 | WP07User0924\# |
 
 # **インスタンスの作成（Marketplace → WordPress）**
 
@@ -89,9 +67,21 @@ Select an Appで検索フォームで「WordPress」を検索、項目の「Word
 
 - **Instance 設定の入力**
 
+**表２　Region,VPCの設定**
+
+| PC番号 | Region | VPC | Subnet | Firewall |
+| ----- | :---- | :---- | :---- | :---- |
+| **①** | JP, Osaka (jp-osa) | WP-VPC-OSA01 | WP-VPC-OSA01-Subnet (10.0.0.0/24) | WP-FW-OSA01 |
+| **②** | JP, Osaka (jp-osa) | WP-VPC-OSA01 | WP-VPC-OSA01-Subnet (10.0.0.0/24) | WP-FW-OSA01 |
+| **③** | JP, Osaka (jp-osa) | WP-VPC-OSA01 | WP-VPC-OSA01-Subnet (10.0.0.0/24) | WP-FW-OSA01 |
+| **④** | JP, Tokyo 3 (jp-tyo-3) | WP-VPC-TYO01 | WP-VPC-TYO01-Subnet (10.0.0.0/24) | WP-FW-TYO01 |
+| **⑤** | JP, Tokyo 3 (jp-tyo-3) | WP-VPC-TYO01 | WP-VPC-TYO01-Subnet (10.0.0.0/24) | WP-FW-TYO01 |
+| **⑥** | JP, Tokyo 3 (jp-tyo-3) | WP-VPC-TYO01 | WP-VPC-TYO01-Subnet (10.0.0.0/24) | WP-FW-TYO01 |
+| **⑦** | JP, Tokyo 3 (jp-tyo-3) | WP-VPC-TYO01 | WP-VPC-TYO01-Subnet (10.0.0.0/24) | WP-FW-TYO01 |
+
 ### **Region：**
 
-- **VPC**を作成したリージョンを選択→ **JP, Tokyo 3 (jp-tyo-3) **を選択
+- 表2に合わせてリージョンを選択
 
 ![Enter image alt description](Images/Yxj_Image_11.jpeg)
 
@@ -110,7 +100,7 @@ Select an Appで検索フォームで「WordPress」を検索、項目の「Word
 ### **Security**
 
 - Root Password(Rootユーザのパスワード)を設定 \
-Strengthが**Good**になるように各自で設定　（例：Cloudday-2025!）
+Strengthが**Good**になるように各自で設定　（例：Cloudday-2025! ）
 
 **注意：指定したパスワードは次のステップで利用するので忘れないようにしてください）**
 
@@ -124,13 +114,9 @@ Strengthが**Good**になるように各自で設定　（例：Cloudday-2025!�
 
 ### **VPC**
 
-- **Assign VPC : VPC設定で作成したVPCを指定**
+- **Assign VPC : 表２のVPCを選択**
 
-「**WP-VPC**」
-
-- **Subnet :VPC設定で作成したSubnetを指定**
-
-「**WP-SUB**」
+- **Subnet :表２のVPCを選択**
 
 - **Auto-assign a VPC IPv4 address for this Linode in the VPC** をチェック
 
@@ -138,15 +124,7 @@ Strengthが**Good**になるように各自で設定　（例：Cloudday-2025!�
 
 **Firewall**
 
-- 「**Create Firewall**」を選択
-
-    - Label：**WP-FW**
-
-    - Default Inbound Policy：**Drop**（許可されていない通信は遮断）
-
-    - Default Outbound Policy：**Accept**（送信は許可）
-
-    - その他は変更しない
+- **Assign Firewall：表２のFirewallを選択**
 
 ![Enter image alt description](Images/kn9_Image_12.jpeg)
 
