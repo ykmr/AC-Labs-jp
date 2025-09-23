@@ -2,7 +2,7 @@
 
 Akamai Cloud Manager を使って、まず VPC（仮想プライベートクラウド）を作成し、その後 Marketplace から WordPress を自動構成済みの Compute インスタンスとして展開します。
 
-# **　ログイン　**
+# **ログイン**
    
 ## **Cloud Manager にログイン**
 
