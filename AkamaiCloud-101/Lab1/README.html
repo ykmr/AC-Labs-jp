@@ -1,0 +1,200 @@
+<ol><li><b>概要</b></li></ol>
+<p>Akamai Cloud Manager を使って、まず VPC（仮想プライベートクラウド）を作成し、その後 Marketplace から WordPress を自動構成済みの Compute インスタンスとして展開します。</p>
+
+<li><b>VPCの作成</b></li>
+<ol><li><b>Cloud Manager にログイン</b></li></ol>
+<p>Akamai Cloudの <a href="https://login.linode.com/login">Cloud Manager </a>にログイン</p>
+<p><a href="https://login.linode.com/login">https://login.linode.com/</a><a href="https://login.linode.com/login">login</a></p>
+<figure><img src="Images/UMC_Image_1.jpeg" alt="Enter image alt description"></figure>
+<li><b>VPCを設定</b></li></ol>
+<p>サイドバーの「NETWORKING」→「VPC」を選択</p>
+<figure><img src="Images/zdV_Image_2.jpeg" alt="Enter image alt description"></figure>
+<p>「<b>Create VPC</b>」を選択し、入力フォームを開く</p>
+<figure><img src="Images/SFL_Image_3.png" alt="Enter image alt description"></figure>
+<li><b>VPCの設定</b></li>
+<ul><li><b>リージョン（Region）</b>：VPC を配置するデータセンター、<b>JP, Tokyo 3 (jp-tyo-3) </b>を選択（VPC は単一リージョンで動作します）</li>
+<li><b>VPC ラベル（VPC Label）</b>：「<b>WP-VPC</b>」を入力。VPC の識別子として使う英数字およびハイフンを含む文字列を設定。用途がわかる名前にするとわかりやすいです</li>
+<figure><img src="Images/p4x_Image_4.png" alt="Enter image alt description"></figure>
+<li><b>Subnetの設定</b></li>
+<ul><li><b>サブネットラベル</b>：「<b>WP-SUB</b>」を設定。サブネットの用途がわかる様に一意のラベル</li>
+<li><b>IP アドレス範囲</b>：プライベート IPV4 空間を設定（デフォルト：<b>10.0.0.0/24</b>）</li>
+<figure><img src="Images/XI5_Image_5.png" alt="Enter image alt description"></figure>
+<li><b>VPC の作成実行</b></li></ol>
+<p>すべての入力後、「<b>Create VPC</b>」ボタンをクリック作成後は VPC の詳細ページに遷移し、編集やサブネット管理ができます  。</p>
+<figure><img src="Images/kPP_Image_6.png" alt="Enter image alt description"></figure>
+
+<h2 id=""></h2>
+<h2 id=""></h2>
+
+<li><b>インスタンスの作成（Marketplace → WordPress）</b></li>
+<ol><li><b>Wordpressインスタンスの作成</b></li></ol>
+<p>サイドバーの「COMPUTE」→「Marketplace」を選択</p>
+<figure><img src="Images/fX7_Image_7.jpeg" alt="Enter image alt description"></figure>
+<li><b>MarketplaceでWordPress の選択</b></li></ol>
+<p>Select an Appで検索フォームで「WordPress」を検索、項目の「WordPress」を選択</p>
+<figure><img src="Images/R7g_Image_8.jpeg" alt="Enter image alt description"></figure>
+<p>ページ下部にWordPress Setup入力フォームが出現する。</p>
+<figure><img src="Images/zHL_Image_9.jpeg" alt="Enter image alt description"></figure>
+<ul><li><b>メールアドレス入力</b> → Let’s Encrypt 証明書用に入力<b>user@domain.tld</b><b> </b>など適当なメールアドレスを入力</li>
+<li><b>スタック選択</b> → 「<b>LAMP」</b>を選択</li>
+<li><b>サイトタイトル</b> → 好きなタイトルを入力「My Blog」など*</li>
+<li><b>Wordpress admin username(</b><b>管理者ユーザー名)</b> → 「<b>admin</b>」を入力*</li>
+<li><b>Wordpress database user ( </b><b>DBユーザー) </b>→「<b>wordpress</b>」を入力*</li>
+<li><b>Wordpress database name (</b><b>DB 名</b> ) → 「<b>wordpress</b>」を入力*</li>
+<li><b>Limited sudo use</b> → 「<b>wpuse</b>r」を入力（SSH 用作業アカウント、<i>大文字、スペース、特殊文字は使用しないでください。</i>*</li></ul>
+<p>*必要に応じて変更</p>
+<li><b>Advanced Options</b> → 変更しない</li></ul>
+<figure><img src="Images/drA_Image_10.png" alt="Enter image alt description"></figure>
+<li><b>Instance 設定の入力</b></li></ol>
+<h2 id="region"><b>Region：</b></h2>
+
+<ul><li><b>VPC</b><b>を作成した</b>リージョンを選択→<b>JP, Tokyo 3 (jp-tyo-3) </b>を選択</li></ul>
+<figure><img src="Images/cP9_Image_11.jpeg" alt="Enter image alt description"></figure>
+<h2 id="selectanimage"><b>Select an Image：</b></h2>
+
+<li><b>Ubuntu 24.04 LTS</b>を選択</li></ul>
+<h2 id="linodeplan"><b>Linode Plan</b>：</h2>
+
+<li>D<b>edicated 4 GB </b>を選択</li></ul>
+<h2 id="details"><b>Details：</b></h2>
+
+<li><b>変更しない</b></li></ul>
+<h3 id="security"><b>Security</b></h3>
+
+<li>Root Password(Rootユーザのパスワード)を設定Strengthが<b>Good</b>になるように各自で設定　（例：Cloudday-2025!）</li></ul>
+<p><b>注意：指定したパスワードは次のステップで利用するので忘れないようにしてください）</b></p>
+<h3 id="sshkeys"><b>SSH Keys</b></h3>
+
+<li>変更しない</li></ul>
+<h3 id="diskencryption"><b>Disk Encryption</b></h3>
+
+<li>変更しない</li></ul>
+<p><b>VPC</b></p>
+<li><b>Assign VPC : VPC設定で作成したVPCを指定</b></li></ul>
+<p><b>「WP-VPC」</b></p>
+<li><b>Subnet :VPC設定で作成したSubnetを指定</b></li></ul>
+<p><b>「WP-SUB」</b></p>
+<ol><li><b>Auto-assign a VPC IPv4 address for this Linode in the VPC</b> をチェック</li>
+<li><b>Assign a public IPv4 address for this Linode</b> をチェック</li></ol>
+
+<p><b>Firewall</b></p>
+<li>「<b>Create Firewall</b>」を選択</li>
+<ul><li>Label：<b>WP-FW</b></li>
+<li>Default Inbound Policy：<b>Drop</b>（許可されていない通信は遮断）</li>
+<li>Default Outbound Policy：<b>Accept</b>（送信は許可）</li>
+<li>その他は変更しない</li></ul>
+<figure><img src="Images/lGm_Image_12.jpeg" alt="Enter image alt description"></figure>
+<p><b>VLAN</b></p>
+<li>変更しない</li></ul>
+<p><b>Add User Data</b></p>
+<li>変更しない</li></ul>
+<p><b>Additional Options</b></p>
+<li>変更しない</li></ul>
+<h2 id="addons"><b>Add-ons</b></h2>
+
+<li>変更しない</li>
+<li><b>インスタンスの</b><b>生成</b></li></ol>
+<p>「<b>Create Linode</b>」ボタンでインスタンス生成開始。起動完了後に自動で WordPress のセットアップが進みます</p>
+<figure><img src="Images/nv7_Image_13.jpeg" alt="Enter image alt description"></figure>
+<li><b>インスタンスの起動確認</b></li>
+<ol><li><b>インスタンスの起動確認</b></li></ol>
+<p>「<b>PROVISIONING</b>」→「<b>RUNNING</b>」に変わるまで確認</p>
+
+<figure><img src="Images/7ad_Image_14.jpeg" alt="Enter image alt description"></figure>
+<p>画面右上の「<b>･･･</b>」を選択</p>
+<figure><img src="Images/6Ou_Image_15.jpeg" alt="Enter image alt description"></figure>
+<p>「Lanch LISH Console」を選択し、インスタンスのコンソールへLISHを使ってアクセス</p>
+<figure><img src="Images/jSd_Image_16.jpeg" alt="Enter image alt description"></figure>
+<p>コンソール画面が立ち上がり、アプリケーションのインストール、起動状況の確認ができます</p>
+
+
+<figure><img src="Images/Ciz_Image_17.png" alt="Enter image alt description"></figure>
+<h3 id="firewall">アプリケーションのインストール起動まで時間がかかるのでその間にFirewallの設定を実施</h3>
+
+
+<h2 id=""></h2>
+
+<li><b>Firewallの設定</b></li>
+<ol><li><b>Firewall ルールの追加</b></li>
+<ul><li>サイドバーの「<b>NETWORKING</b>」→「<b>Firewalls</b>」を選択</li></ul>
+<figure><img src="Images/z0f_Image_18.jpeg" alt="Enter image alt description"></figure>
+<li><b>1. </b>で作成した Firewall「<b>WP-FW</b>」 を選択し、「<b>Rules</b>」タブを開き、「<b>Add An Inbound Rule</b>」をクリック</li></ul>
+<figure><img src="Images/RY8_Image_19.jpeg" alt="Enter image alt description"></figure>
+<figure><img src="Images/Xeg_Image_20.jpeg" alt="Enter image alt description"></figure>
+<li><b>ルールの追加:Add an Inbound Rule</b></li>
+<ul><li>HTTP(80)の追加</li>
+<ul><li>Preset : HTTP</li>
+<li>Protocol: TCP</li>
+<li>Port: HTTP(80),</li>
+<li>Source = All IPv4, All IPv6</li>
+<li>Action:Acceptを選択</li>
+<li>「<b>Add Rule</b>」をクリック</li></ul>
+<figure><img src="Images/LnA_Image_21.jpeg" alt="Enter image alt description"></figure>
+<p>同様にその他（HTTPS,SSH）の設定を追加</p>
+<li>HTTPS（443）の追加</li>
+<li>Preset : HTTPS</li>
+<li>Protocol: TCP</li>
+<li>Port: HTTPS(443)</li>
+<li>Source : All IPv4, All IPv6</li>
+<li>Action: Acceptを選択</li>
+<li>SSH（22）の追加（<b>オプション</b>）</li>
+<li>Preset : SSH</li>
+<li>Protocol: TCP</li>
+<li>Port: SSH(22)</li>
+<li>Source : 自分のIP(Option)（https://whatismyip.akamai.com/などで検索）</li>
+<li>Action: Acceptを選択</li>
+<figure><img src="Images/OcY_Image_22.jpeg" alt="Enter image alt description"></figure>
+<li><b>Wordpressの確認</b></li>
+<ol><li><b>デプロイ後の確認</b></li></ol>
+<p>インスタンスのインストール、設定が完了するとコンソール上でログインし確認</p>
+<p>（コンソール画面でリターンキーでLog inプロンプトを出力させる）</p>
+<ul><li><b>ユーザ名「root」</b></li>
+<li><b>パスワード　：インスタンス作成で入力したrootのパスワードを入力</b></li></ul>
+<figure><img src="Images/716_Image_23.jpeg" alt="Enter image alt description"></figure>
+<figure><img src="Images/WPI_Image_24.jpeg" alt="Enter image alt description"></figure>
+<ul><li>ブラウザで<b> http://IPアドレス </b>でアクセス（IPアドレスのためHTTPでアクセス）</li></ul>
+<figure><img src="Images/1Il_Image_25.jpeg" alt="Enter image alt description"></figure>
+
+<h3 id="linuxwordpress"><b>オプション: Linuxの操作に慣れてる方（Wordpress内のリンクの編集）</b></h3>
+
+
+<pre><code>
+#/var/www//var/www/????.ip.linodeusercontent.com/public_html/wp-config.php/public_html/wp-config.php
+define('WP_HOME','http://<サーバのIPアドレス>');
+define('WP_SITEURL','http://<サーバのIPアドレス>');
+</code></pre>
+<h3 id=""><b>または、データベースを直接修正</b></h3>
+
+<pre><code>
+# bash
+
+IP=$(curl -s whatismyip.akamai.com); mysql -u root -p'wordpress' -D wordpress -e "UPDATE wp_options SET option_value='http://$IP' WHERE option_name IN ('siteurl','home');" 
+</code></pre>
+
+<p>Wordpress Adminユーザの</p>
+<pre><code>
+# bash
+
+cat /home/wpuser/.credentials
+</code></pre>
+<p>もし、.credentialsファイルがなかった場合はDBを直接修正しパスワードの変更を行う。</p>
+<pre><code>
+# Bash
+
+mysql -u root -p'wordpress' -D wordpress -e "UPDATE wp_users SET user_pass=MD5('新しいパスワード') WHERE user_login='admin';" 
+</code></pre>
+<p>ブラウザで 　https://<サーバのIPアドレス>]/wp-admin/ にアクセスして WordPress 管理画面にログイン。</p>
+<p>Username or Email Address: admin</p>
+<p>Password: 上記で取得したパスワード情報</p>
+
+
+<h2 id=""></h2>
+
+<li><b>リソースの削除</b></li></ol>
+<p>最後に今回作成したインスタンスを削除します。</p>
+<ul><li>サイドバーの「<b>COMPUTE</b>」→「<b>Linode</b>」を選択</li></ul>
+<figure><img src="Images/KLT_Image_26.jpeg" alt="Enter image alt description"></figure>
+<ul><li>インスタンス一覧から今回作成したインスタンスの右端の「･･･」をクリックし、「Delete」を選択</li></ul>
+<figure><img src="Images/Oz1_Image_27.jpeg" alt="Enter image alt description"></figure>
+<ul><li>インスタンス削除の確認画面が出るので、インスタンス名を入力し「Delete」をクリック</li></ul>
+<figure><img src="Images/Hcz_Image_28.jpeg" alt="Enter image alt description"></figure>
