@@ -7,6 +7,7 @@ Akamai Cloud Manager を使って、まず VPC（仮想プライベートクラ�
 ## **Cloud Manager にログイン**
 
    - Akamai Cloudの [Cloud Manager ](https://login.linode.com/login)にログイン
+     
 [https://login.linode.com/](https://login.linode.com/login)[login](https://login.linode.com/login)
 
 ![Enter image alt description](Images/8Ao_Image_1.jpeg)
